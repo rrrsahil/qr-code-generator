@@ -1,6 +1,6 @@
 # 🔳 QR Code Generator
 
-A simple and customizable **QR Code Generator** built using Python. It converts valid URLs into QR codes with support for PNG and JPG image formats, custom foreground and background colors, and adjustable QR code sizes.
+A simple and customizable **QR Code Generator** built using Python and Streamlit. It converts valid URLs or text into QR codes with support for PNG and JPG image formats, custom foreground and background colors, adjustable QR code sizes, border modules, and error correction levels.
 
 ## 📑 Table of Contents
 
@@ -17,11 +17,11 @@ A simple and customizable **QR Code Generator** built using Python. It converts 
 
 ## 📌 Overview
 
-The QR Code Generator is a Python-based command-line application that allows users to generate QR codes from HTTP and HTTPS URLs.
+The QR Code Generator is a Python and Streamlit web application (with CLI support) that allows users to generate QR codes from HTTP/HTTPS URLs or plain text.
 
-Users can customize the generated QR code by choosing the output filename, image format, QR foreground color, background color, and QR code size.
+Users can customize the generated QR code by choosing the output filename, image format, QR foreground color, background color, QR code size, border size, and error correction level.
 
-Generated QR code images are automatically saved inside the `output` directory.
+Generated QR code images can be previewed and downloaded directly from the web interface, and are also saved inside the `output` directory.
 
 ## ✨ Features
 
@@ -39,9 +39,10 @@ Generated QR code images are automatically saved inside the `output` directory.
 | Technology | Purpose |
 |---|---|
 | Python 3 | Core application logic |
+| Streamlit | Web application UI |
 | qrcode | QR code generation |
 | Pillow | Image processing and saving |
-| os | File and directory management |
+| pathlib | File and directory management |
 | urllib.parse | URL validation |
 
 ## 📂 Project Structure
@@ -52,6 +53,7 @@ QR-Code-Generator/
 ├── output/
 │   └── rrrsahil.png
 │
+├── app.py
 ├── main.py
 ├── requirements.txt
 ├── README.md
@@ -105,6 +107,14 @@ pip install -r requirements.txt
 ```
 
 ### 6. Run the Application
+
+**Streamlit Web App:**
+
+```bash
+streamlit run app.py
+```
+
+**CLI Mode:**
 
 ```bash
 python main.py
